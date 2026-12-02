@@ -1,10 +1,6 @@
-"""Write the 10,000 domain open sample from domain_intel.parquet for Hugging Face and Kaggle.
+"""Write the 10,000 domain open sample from domain_intel.parquet.
 
-    uv run --no-project --with duckdb python -I var/conquest/tools/make_open_authority_sample.py \
-        var/conquest/domain_intel.parquet var/conquest/open_authority_sample
-
-Keeps the top 10,000 commercial domains by authority_rank. Drops generic_role_email: a public sample carries no
-addresses. Adds authority_0_100 (authority_score / 655.35, one decimal) beside the raw 0..65535 score.
+    uv run --no-project --with duckdb python make_open_authority_sample.py domain_intel.parquet out/
 """
 import sys
 from pathlib import Path
@@ -27,8 +23,3 @@ q = f"""
 """
 con.sql(f"copy ({q}) to '{out / 'data.parquet'}' (format parquet, compression zstd)")
 con.sql(f"copy ({q}) to '{out / 'data.csv'}' (header, delimiter ',')")
-n, platforms, countries = con.sql(
-    f"select count(*), count(server_platform), count(country) from read_parquet('{out / 'data.parquet'}')").fetchall()[0]
-print(f"rows {n}; with server_platform {platforms}; with country {countries}")
-print(con.sql(f"select country, count(*) c from read_parquet('{out / 'data.parquet'}') where country is not null group by 1 order by c desc limit 8"))
-print(con.sql(f"select server_platform, count(*) c from read_parquet('{out / 'data.parquet'}') where server_platform is not null group by 1 order by c desc limit 8"))
