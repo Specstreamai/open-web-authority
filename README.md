@@ -122,4 +122,5 @@ To have a domain removed from future releases, write to support@specstream.ai.
 
 * Zenodo, with its DOI: [10.5281/zenodo.24798026](https://doi.org/10.5281/zenodo.24798026)
 * Kaggle: [specstream/open-web-authority-100k](https://www.kaggle.com/datasets/specstream/open-web-authority-100k)
+* Hugging Face: [SpecStreamAI/open-web-authority](https://huggingface.co/datasets/SpecStreamAI/open-web-authority)
 * The 10K release of December 2: [Kaggle](https://www.kaggle.com/datasets/specstream/open-web-authority-10k) and [Hugging Face](https://huggingface.co/datasets/SpecStreamAI/open-web-authority-10k)
