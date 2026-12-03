@@ -1,5 +1,13 @@
 # SpecStream Open Web Authority 10K
 
+[![SpecStream Authority](https://api.specstream.ai/v1/badge/authority?domain=specstream.ai)](https://specstream.ai/tools/backlink-checker?domain=specstream.ai)
+
+Add a live DA badge to your README with one line, here for stripe.com: [![SpecStream Authority](https://api.specstream.ai/v1/badge/authority?domain=stripe.com)](https://specstream.ai/tools/backlink-checker?domain=stripe.com)
+
+```markdown
+[![SpecStream Authority](https://api.specstream.ai/v1/badge/authority?domain=stripe.com)](https://specstream.ai/tools/backlink-checker?domain=stripe.com)
+```
+
 The 10,000 most linked commercial domains on the web, ranked by the link graph of SpecStream's own index of 6.77 billion pages, with the server platform each site answers from and the country it is tied to.
 
 Built by [SpecStream](https://specstream.ai), the live web data engine. Released December 2026.
