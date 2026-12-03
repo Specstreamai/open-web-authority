@@ -1,140 +1,118 @@
-# SpecStream Open Web Authority 10K
+# SpecStream Open Web Authority 100K
 
 [![SpecStream Authority](https://api.specstream.ai/v1/badge/authority?domain=specstream.ai)](https://specstream.ai/tools/backlink-checker?domain=specstream.ai)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24798026.svg)](https://doi.org/10.5281/zenodo.24798026)
 
-Add a live DA badge to your README with one line, here for stripe.com: [![SpecStream Authority](https://api.specstream.ai/v1/badge/authority?domain=stripe.com)](https://specstream.ai/tools/backlink-checker?domain=stripe.com)
+The 100,000 most linked commercial domains on the web, ranked by the link graph of SpecStream's own web index, which scores 223.9 million domains. Each row carries the authority score, its rank, the server platform the site answers from and the country tied to it. CC BY 4.0.
 
-```markdown
-[![SpecStream Authority](https://api.specstream.ai/v1/badge/authority?domain=stripe.com)](https://specstream.ai/tools/backlink-checker?domain=stripe.com)
-```
-
-The 10,000 most linked commercial domains on the web, ranked by the link graph of SpecStream's own index of 6.77 billion pages, with the server platform each site answers from and the country it is tied to.
-
-Built by [SpecStream](https://specstream.ai), the live web data engine. Released December 2026.
+Built by [SpecStream](https://specstream.ai), the live web data engine. Released December 3, 2026. This release replaces the 10K release of December 2: its first 10,000 rows are the 10K file, byte for byte.
 
 ## What is in it
 
-One row per domain. 10,000 rows. Two files with the same content: `data.parquet` (zstd) and `data.csv`.
+One row per domain, 100,000 rows, in two files with the same content: `data.parquet` (zstd, 1.7 MB) and `data.csv` (4.7 MB).
 
 | Column | Type | What it holds |
 |---|---|---|
 | `domain` | string | Registered domain, lower case, no scheme (`stripe.com`) |
-| `authority_rank` | int | Position by link authority among commercial domains, 1 is the most linked |
+| `authority_rank` | int | Position by link authority among all 223.9M scored domains, 1 is the most linked. Public bodies removed from this release keep their place in the count, so row 100,000 is rank 106,833 |
 | `authority_score` | int | Raw link authority on a 0 to 65535 scale, from the index's outbound link graph |
 | `authority_0_100` | float | `authority_score / 655.35`, one decimal, for charts and thresholds |
-| `server_platform` | string or null | The platform token the site's web server reports (`cloudflare`, `nginx`, `apache`, `microsoft-iis`, `amazon-s3`, `google`) |
+| `server_platform` | string or null | The platform token the site's web server reports (`cloudflare`, `nginx`, `apache`, `microsoft-iis`, `litespeed`, `vercel`) |
 | `country` | string or null | ISO 3166 alpha 2 country tied to the domain in the index |
 | `org_count` | int | Organization entities the index read on the domain's pages |
 | `product_count` | int | Product entities the index read on the domain's pages |
 | `job_count` | int | Job posting entities the index read on the domain's pages |
 
-Coverage in this release: `server_platform` on 9,366 of 10,000 rows, `country` on 3,327.
+Coverage: `server_platform` on 88,944 rows, `country` on 16,324. Score at row 10,000: 51.5. Score at row 100,000: 39.8.
 
-Largest groups: by country, US 1,437, DE 256, GB 192, FR 148, ES 135, CA 110. By server platform, Cloudflare 3,069, nginx 2,261, Apache 1,782, Microsoft IIS 225, Amazon S3 197, Google 192.
+## What the 100K shows
+
+| Server platform | Top 1,000 | Rows 1,001 to 10,000 | Rows 10,001 to 100,000 |
+|---|---|---|---|
+| Cloudflare | 31.5% | 32.9% | 27.2% |
+| nginx | 24.1% | 24.1% | 24.3% |
+| Apache | 14.1% | 19.6% | 25.8% |
+| Microsoft IIS | under 2% | 2.5% | 4.1% |
+
+Shares are of the rows where the server names a platform. Apache nearly doubles its share from the top 1,000 to the long tail, while Cloudflare peaks among the next 9,000.
+
+Largest groups across all 100,000 rows. By server platform: Cloudflare 24,712, Apache 22,337, nginx 21,594, Microsoft IIS 3,525, LiteSpeed 2,523, OpenResty 1,422, Google 1,250, Amazon S3 1,211, Vercel 860, GitHub Pages 733. By country: US 5,807, DE 1,246, GB 964, FR 801, CA 571, ES 551. By top level domain: .com 42,428, .org 15,439, .net 3,832, .de 3,678, .jp 3,279. There are 278 `.ai` domains, led by muse.ai, meta.ai, beacons.ai and perplexity.ai.
 
 ## How it was made
 
-1. **Link authority.** The score comes from the outbound link graph of SpecStream's own web index (6.77 billion pages on December 2, 2026), scaled to 0 to 65535; the rank orders domains by it.
-2. **Commercial only.** Government, military, education and intergovernmental domains are removed, with their second levels (`gov`, `mil`, `edu`, `int`, `gov.uk`, `ac.uk`, `gouv.fr`, `edu.au`, `k12.ca.us` and the like). Domains on SpecStream's opt out list are removed.
-3. **Facts per domain.** `server_platform`, `country` and the entity counts come from the same index's host, fact and item count tables, joined to each domain in one streamed pass.
-4. **This sample.** The top 10,000 rows by `authority_rank` from the full table. The contact column of the full table (generic role addresses such as `sales@`) is left out of the open release.
+1. **Link authority.** The score comes from the outbound link graph of SpecStream's own web index, scaled to 0 to 65535; the rank orders the 223.9M scored domains by it.
+2. **Commercial only.** Government, military, education and intergovernmental domains are removed, with their second levels (`gov`, `mil`, `edu`, `int`, `gov.uk`, `ac.uk`, `gouv.fr`, `edu.au`, `k12.ca.us` and the like).
+3. **Opt outs.** Every domain was checked on December 3, 2026 against SpecStream's opt out list, and listed domains are removed.
+4. **Facts per domain.** `server_platform`, `country` and the entity counts come from the same index's host, fact and item count tables, joined to each domain in one streamed pass.
+5. **This release.** The top 100,000 rows by `authority_rank`. Contact columns of the full table are left out of the open release.
 
-The script that builds the sample from the full table is below and in this repository as `make_open_authority_sample.py`.
-
-```python
-"""Write the 10,000 domain open sample from domain_intel.parquet.
-
-    uv run --no-project --with duckdb python make_open_authority_sample.py domain_intel.parquet out/
-"""
-import sys
-from pathlib import Path
-
-import duckdb
-
-src, out = Path(sys.argv[1]), Path(sys.argv[2])
-out.mkdir(parents=True, exist_ok=True)
-con = duckdb.connect()
-q = f"""
-    select domain, authority_rank, authority_score,
-           round(authority_score / 655.35, 1) as authority_0_100,
-           nullif(server_platform, '') as server_platform,
-           nullif(country, '') as country,
-           org_count, product_count, job_count
-    from read_parquet('{src}')
-    where domain is not null
-    order by authority_rank
-    limit 10000
-"""
-con.sql(f"copy ({q}) to '{out / 'data.parquet'}' (format parquet, compression zstd)")
-con.sql(f"copy ({q}) to '{out / 'data.csv'}' (header, delimiter ',')")
-```
+`make_open_authority_sample.py` in this repository writes the release from the full table.
 
 ## Use it
 
 ```python
-from datasets import load_dataset
-
-ds = load_dataset("SpecStreamAI/open-web-authority-10k", split="train")
-top_cloudflare = ds.filter(lambda r: r["server_platform"] == "cloudflare")
-print(len(top_cloudflare))
-```
-
-```python
 import duckdb
+
 duckdb.sql("""
-    select country, count(*) as domains, round(avg(authority_0_100), 1) as avg_authority
-    from 'hf://datasets/SpecStreamAI/open-web-authority-10k/data.parquet'
-    where country is not null
+    select server_platform, count(*) as domains, round(avg(authority_0_100), 1) as avg_authority
+    from 'https://raw.githubusercontent.com/Specstreamai/open-web-authority/main/data.parquet'
+    where server_platform is not null
     group by 1 order by 2 desc limit 10
 """).show()
 ```
 
-Good uses: a prior for ranking or filtering web search results, seed lists for crawlers, market maps of web infrastructure (which CDNs and servers the most linked sites run on), and features for models that judge source quality.
+```python
+import pandas as pd
 
-## Limits of this release
-
-`server_platform` is the token a server sends, so a site behind a CDN shows the CDN. `country` is filled where the index holds a clear tie and is empty otherwise. Authority measures links in SpecStream's index, so it reflects that index's crawl, and it is not a traffic figure.
-
-## The full data
-
-This sample is the top of a much larger table. For any single company domain, one call returns its AI vendors, sub processor count, trust center, cloud vendors, a sanctions screen and its newest SEC Form D filing:
-
-```bash
-curl -X POST https://api.specstream.ai/v1/x402/enrich-company \
-  -H "Content-Type: application/json" \
-  -d '{"domain": "notion.com"}'
+df = pd.read_parquet("data.parquet")
+fintech = df[df.domain.str.contains("pay|bank|card")].head(20)
+print(fintech[["domain", "authority_rank", "authority_0_100", "server_platform"]])
 ```
 
-$0.05 a domain, paid per call with x402, no key needed. Which companies use a given vendor (`/v1/x402/companies-using`), and any list described in plain words with a source URL on every value (Deep Search), are on the same API. Docs: https://specstream.ai/agents.md
+Good uses: a prior for ranking or filtering web search results, seed lists for crawlers, market maps of web infrastructure, and features for models that judge source quality.
 
-To rank, filter or enrich live web results with the same index, the [SpecStream Search API](https://specstream.ai/search-api) answers at $1 per 1,000 searches on the fast tier.
+## Any domain past row 100,000, live
 
-## Free tools and the MCP server
+The file stops at 100,000. The live index answers for all 223.9M domains, with referring domains, backlinks and anchor texts that this file does not carry.
 
-In the browser, no signup:
+```bash
+curl "https://api.specstream.ai/v1/authority?domains=stripe.com,notion.com" \
+  -H "Authorization: Bearer $SPECSTREAM_API_KEY"
+```
 
-* [Domain profile, stripe.com](https://specstream.ai/data/domain/stripe.com): the public page for one domain, with its authority, referring domains, rank and top backlinks.
-* [Backlink checker](https://specstream.ai/tools/backlink-checker): authority, rank, referring domains and anchors for any domain.
-* [DORA subprocessor check](https://specstream.ai/tools/dora-subprocessor-check): a SaaS vendor's subprocessors with their LEIs, as Register of Information rows.
-* [Google CSE migrator](https://specstream.ai/tools/google-cse-migrator): run a Custom Search query on the drop in endpoint in the browser.
-* [Token tax calculator](https://specstream.ai/tools/token-tax-calculator): how many tokens a search reply puts in front of your model, and what that costs. Measured script and results: [web-search-api-benchmarks/token-tax](https://github.com/Specstreamai/web-search-api-benchmarks/tree/main/token-tax).
+* [Backlinks API](https://specstream.ai/backlinks-api): authority, rank and referring domains at $0.50 per 1,000 calls of up to 10 domains; backlinks at $4 per 1,000 calls; anchor texts at $3 per 1,000 calls.
+* [Free backlink checker](https://specstream.ai/tools/backlink-checker): the same numbers for any domain in the browser.
+* [Domain page, stripe.com](https://specstream.ai/data/domain/stripe.com): one public page per domain with its top backlinks.
+* Live badge for any README, free and with no key. For your own domain:
 
-For agents:
+```markdown
+[![SpecStream Authority](https://api.specstream.ai/v1/badge/authority?domain=stripe.com)](https://specstream.ai/tools/backlink-checker?domain=stripe.com)
+```
 
-* MCP server: `https://api.specstream.ai/mcp` (Streamable HTTP, Bearer key or OAuth) gives an agent the same calls. Setup for each client: [specstream.ai/docs/mcp](https://specstream.ai/docs/mcp).
+Every new account gets $2 of credit with no card. Teams that run the API every day take the [$49 a month Starter plan](https://specstream.ai/pricing), and a $1,000 prepay buys $1,200 of credit.
+
+## More from the same engine
+
+* [Search API](https://specstream.ai/search-api): live web search at $1 per 1,000 calls on the fast tier, first on WideSearch and 99 on SimpleQA Verified ([method and scores](https://specstream.ai/benchmarks)).
+* [Google CSE migrator](https://specstream.ai/tools/google-cse-migrator): Google's Custom Search JSON API ends on January 1, 2027; the drop in `/customsearch/v1` route keeps your code and your JSON.
+* [DORA API](https://specstream.ai/dora-api) and the [free DORA subprocessor check](https://specstream.ai/tools/dora-subprocessor-check): a SaaS vendor's subprocessors with GLEIF LEIs as Register of Information rows.
+* [Web search API benchmarks](https://github.com/Specstreamai/web-search-api-benchmarks): reproducible cost, latency and token tax harness.
+* MCP server: `https://api.specstream.ai/mcp`, setup at [specstream.ai/docs/mcp](https://specstream.ai/docs/mcp).
 
 ## License and citation
 
-Released under CC BY 4.0. Credit "SpecStream Open Web Authority 10K, SpecStream SAS, December 2026" with a link to https://specstream.ai.
+CC BY 4.0. Credit "SpecStream Open Web Authority 100K, SpecStream SAS, December 2026" with a link to https://specstream.ai.
 
 ```bibtex
-@dataset{specstream_open_web_authority_10k_2026,
-  title     = {SpecStream Open Web Authority 10K},
+@dataset{specstream_open_web_authority_100k_2026,
+  title     = {SpecStream Open Web Authority 100K},
   author    = {{SpecStream SAS}},
   year      = {2026},
   month     = {12},
-  url       = {https://huggingface.co/datasets/SpecStreamAI/open-web-authority-10k},
-  publisher = {Hugging Face}
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24798026},
+  url       = {https://doi.org/10.5281/zenodo.24798026}
 }
 ```
 
@@ -142,4 +120,6 @@ To have a domain removed from future releases, write to support@specstream.ai.
 
 ## Other copies
 
-The same two files are on Kaggle as [specstream/open-web-authority-10k](https://www.kaggle.com/datasets/specstream/open-web-authority-10k), and on GitHub as [Specstreamai/open-web-authority-10k](https://github.com/Specstreamai/open-web-authority-10k).
+* Zenodo, with its DOI: [10.5281/zenodo.24798026](https://doi.org/10.5281/zenodo.24798026)
+* Kaggle: [specstream/open-web-authority-100k](https://www.kaggle.com/datasets/specstream/open-web-authority-100k)
+* The 10K release of December 2: [Kaggle](https://www.kaggle.com/datasets/specstream/open-web-authority-10k) and [Hugging Face](https://huggingface.co/datasets/SpecStreamAI/open-web-authority-10k)
