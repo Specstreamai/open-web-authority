@@ -109,6 +109,20 @@ $0.05 a domain, paid per call with x402, no key needed. Which companies use a gi
 
 To rank, filter or enrich live web results with the same index, the [SpecStream Search API](https://specstream.ai/search-api) answers at $1 per 1,000 searches on the fast tier.
 
+## Free tools and the MCP server
+
+In the browser, no signup:
+
+* [Domain profile, stripe.com](https://specstream.ai/data/domain/stripe.com): the public page for one domain, with its authority, referring domains, rank and top backlinks.
+* [Backlink checker](https://specstream.ai/tools/backlink-checker): authority, rank, referring domains and anchors for any domain.
+* [DORA subprocessor check](https://specstream.ai/tools/dora-subprocessor-check): a SaaS vendor's subprocessors with their LEIs, as Register of Information rows.
+* [Google CSE migrator](https://specstream.ai/tools/google-cse-migrator): run a Custom Search query on the drop in endpoint in the browser.
+* [Token tax calculator](https://specstream.ai/tools/token-tax-calculator): how many tokens a search reply puts in front of your model, and what that costs. Measured script and results: [web-search-api-benchmarks/token-tax](https://github.com/Specstreamai/web-search-api-benchmarks/tree/main/token-tax).
+
+For agents:
+
+* MCP server: `https://api.specstream.ai/mcp` (Streamable HTTP, Bearer key or OAuth) gives an agent the same calls. Setup for each client: [specstream.ai/docs/mcp](https://specstream.ai/docs/mcp).
+
 ## License and citation
 
 Released under CC BY 4.0. Credit "SpecStream Open Web Authority 10K, SpecStream SAS, December 2026" with a link to https://specstream.ai.
